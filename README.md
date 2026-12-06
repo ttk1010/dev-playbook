@@ -16,6 +16,7 @@ Distilled from the **AI Second Brain** project as the reference implementation.
 | [templates/CLAUDE.md](templates/CLAUDE.md) | Skeleton engineering guide for the AI agent — copy and adapt per project. |
 | [templates/issue-template.md](templates/issue-template.md) | Issue definition (Why / Goal / Tasks / Definition of Done). |
 | [templates/adr-template.md](templates/adr-template.md) | Architecture Decision Record. |
+| [ui/](ui/) *(in progress)* | UI guidelines (UIガイドライン): rules, tokens, checklist, audit script and a Claude Code skill for building screens. Start from [ui/HANDOFF.md](ui/HANDOFF.md). |
 
 ## How to reuse it in a new project
 
