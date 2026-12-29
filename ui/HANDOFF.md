@@ -66,12 +66,12 @@ ui/
   tokens.css           角丸・余白・文字・色・影・動きの値。Tailwind v4 の @theme にそのまま読み込める
   CHECKLIST.md         人が最後に目で確かめる項目
   audit/               点検スクリプト（Playwright）。画面を開いて違反を一覧にする
-  skill/ui-guidelines/ Claude Code の Skill（SKILL.md）。UI を作るときに AI が読み込んで守る
-templates/CLAUDE.md    「UI を作るときは ui-guidelines に従う」の数行を追加
+.claude/skills/ui-guidelines/ Claude Code の Skill（SKILL.md）。UI を作るときに AI が読み込んで守る
+templates/project/CLAUDE.md  「UI を作るときは ui-guidelines に従う」の数行を追加
 README.md              ui/ を「What's here」の表に追加
 ```
 
-- Skill は各アプリの `.claude/skills/ui-guidelines/` にコピーして使う想定。コピーの手順も README に書く
+- Skill は dev-playbook の `.claude/skills/ui-guidelines/` に置き、各アプリへはコピーせず環境から配る（docs/adr/0001）
 - 点検スクリプトは、URL と画面サイズ（既定 390×844）を渡すと、違反を JSON とスクリーンショットで出す
 
 ## Phase 1：調査
@@ -125,7 +125,7 @@ README.md              ui/ を「What's here」の表に追加
    - `transform` / `opacity` 以外のアニメーション
 3. Skill（`ui-guidelines`）：ガイドの要約と、UI を作る前・作った後に何をするかの手順。作った後に点検スクリプトを走らせるところまで含める
 4. `CHECKLIST.md`：自動で測れない項目（視覚補正、強調の数など）
-5. `templates/CLAUDE.md` と README の更新、ADR（UIガイドラインを置く判断）
+5. `templates/project/CLAUDE.md` と README の更新、ADR（UIガイドラインを置く判断）
 
 ## Phase 4：Motteinai に適用する（Motteinai のセッションで行う）
 
@@ -153,5 +153,5 @@ README.md              ui/ を「What's here」の表に追加
 - `ui/` に上の成果物がそろい、README から辿れる
 - ガイドの各ルールに、理由・数値・強さ・確かめ方・出典がある
 - 点検スクリプトが Motteinai のローカル環境（`npm run dev` → `http://localhost:5173`）で動き、違反の一覧が出る
-- Skill を新しいリポジトリにコピーする手順が README にある
+- Skill がほかのリポジトリのセッションでも使える（配り方は docs/adr/0001）
 - このファイル（HANDOFF.md）を削除し、決定事項を ADR に移している

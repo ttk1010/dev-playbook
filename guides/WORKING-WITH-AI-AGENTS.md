@@ -9,7 +9,7 @@ sessions; they apply regardless of the specific product.
 The single highest-leverage artifact. A project-root `CLAUDE.md` tells the agent
 its **role**, the **mission**, **engineering principles**, the **workflow to
 follow**, **coding standards**, and **what it must not do** (e.g. don't redefine
-product goals). Start from [templates/CLAUDE.md](templates/CLAUDE.md).
+product goals). Start from [templates/project/CLAUDE.md](../templates/project/CLAUDE.md).
 
 Order of authority: if you have several guiding docs, state the priority
 explicitly (e.g. product charter > CLAUDE.md > README) so conflicts resolve

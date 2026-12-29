@@ -1,55 +1,40 @@
 # Dev Playbook
 
-A reusable, product-agnostic playbook for building software with an AI coding
-agent (e.g. Claude Code) — the workflow, conventions, and templates distilled
-from real projects. Drop it into a new project to start the same way every time.
+思いついたアイデアを投げると、企画・リポジトリ作成・試作まで Claude Code が進める、**アイデアの入り口**です。開発の進め方、技術の定番構成、UI のルール、ひな形をまとめています。
 
-Distilled from the **AI Second Brain** project as the reference implementation.
+*An entry point for turning ideas into working prototypes with Claude Code: skills, workflow guides, default stacks, UI rules and templates.*
 
-## What's here
+## 使い方
 
-| File | Purpose |
-|------|---------|
-| [WORKFLOW.md](WORKFLOW.md) | The issue-driven development process: GitHub Issues, branches, PRs, CI, ADRs, milestones. |
-| [WORKING-WITH-AI-AGENTS.md](WORKING-WITH-AI-AGENTS.md) | How to instruct and delegate to an AI coding agent effectively. |
-| [OSS-RELEASE-CHECKLIST.md](OSS-RELEASE-CHECKLIST.md) | Steps to take a repo public. |
-| [templates/CLAUDE.md](templates/CLAUDE.md) | Skeleton engineering guide for the AI agent — copy and adapt per project. |
-| [templates/issue-template.md](templates/issue-template.md) | Issue definition (Why / Goal / Tasks / Definition of Done). |
-| [templates/adr-template.md](templates/adr-template.md) | Architecture Decision Record. |
-| [ui/](ui/) *(in progress)* | UI guidelines (UIガイドライン): rules, tokens, checklist, audit script and a Claude Code skill for building screens. Start from [ui/HANDOFF.md](ui/HANDOFF.md). |
+1. このリポジトリで Claude Code のセッションを開く
+2. アイデアをそのまま送る（1行でも、リンクだけでもよい）
 
-## How to reuse it in a new project
-
-1. **Copy the agent guide.** Put `templates/CLAUDE.md` at your new repo root as
-   `CLAUDE.md`, and fill in the project-specific parts (role, mission,
-   architecture, structure). This is the single most important reuse step — it
-   is how the AI agent knows how to behave.
-2. **Set up the skeleton.** Create `.github/issues/` for issue definitions,
-   `docs/adr/` with the ADR template and an index, and a CI workflow that runs
-   your lint/format/tests on every push and PR.
-3. **Work issue-driven.** Follow [WORKFLOW.md](WORKFLOW.md): one issue per
-   change, small PRs, green CI before merge, ADRs for significant decisions.
-4. **When you publish**, run the [OSS-RELEASE-CHECKLIST.md](OSS-RELEASE-CHECKLIST.md).
-
-## Turning this into a template
-
-This folder can become its own repo:
-
-```bash
-git init && git add -A && git commit -m "Initial dev playbook"
+```text
+買い物リストを家族で共有したい。でも既存アプリは機能が多すぎる
 ```
 
-You can then mark it as a GitHub **template repository** (or a cookiecutter) so
-new projects start pre-wired with these conventions.
+3. 質問に答え、1ページの企画を承認する
+4. 非公開リポジトリに最小版ができ、触れるリンクが届く
+5. 続きは、新しいリポジトリでセッションを開いて進める
 
-## Principles behind the playbook
+「あとで作る」と伝えると、非公開の `ideas` リポジトリにメモだけ残します。このリポジトリは公開なので、アイデアの内容はここに書きません。
 
-- **Issue-driven, small steps.** Every change starts as an issue; prefer many
-  small, reviewable PRs over large ones.
-- **Decisions are recorded.** Significant, hard-to-reverse choices become ADRs so
-  the "why" survives.
-- **The repo gets easier to maintain after every change**, not harder.
-- **Tests don't depend on the network or paid APIs.** External services sit
-  behind abstractions and are mocked in tests.
-- **Docs evolve with code.** README for users, `docs/` for architecture,
-  docstrings, ADRs for decisions.
+## 中身
+
+| 場所 | 内容 |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | 入り口の指示。規模ごとの品質と、何を読むかの索引 |
+| [.claude/skills/](.claude/skills/) | `idea`（企画）、`new-project`（作成）、`quality-check`（確認） |
+| [stacks/](stacks/) | 技術の定番構成 |
+| [templates/](templates/) | 新しいリポジトリに入れるひな形（共通、Web アプリ、ADR、Issue） |
+| [guides/](guides/) | 開発の流れ、AI との進め方、公開前の確認（英語） |
+| [ui/](ui/) | UI ガイドライン（作成中。[引き継ぎ](ui/HANDOFF.md)） |
+| [docs/adr/](docs/adr/) | この playbook の設計判断 |
+
+## 考え方
+
+- **小さく確かめる**：最初は試作。使い続けると決まってから品質を上げる
+- **承認してから作る**：企画の1ページで合意する
+- **動かして確かめる**：実際に見たことだけを「確認した」と言う
+- **判断を残す**：戻しにくい判断は ADR に書く
+- **使うたびに良くする**：困ったことを、この playbook に返す
