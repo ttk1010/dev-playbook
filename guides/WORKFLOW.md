@@ -3,6 +3,10 @@
 An issue-driven workflow that keeps changes small, reviewable, and traceable.
 Works whether a human or an AI agent is doing the implementation.
 
+> How much of this applies depends on the size of the project: see the table in
+> [CLAUDE.md](../CLAUDE.md#規模). A prototype needs none of the issues, milestones
+> or ADRs below.
+
 ## 1. Everything starts as an issue
 
 Before writing code, capture the change as a GitHub Issue. Keep a markdown copy
@@ -13,7 +17,13 @@ diffable, then create the issue from it:
 gh issue create --title "Issue #NN: <title>" --body-file .github/issues/NN-slug.md
 ```
 
-Each issue uses the [issue template](templates/issue-template.md): **Why / Goal /
+In a Claude Code cloud session `gh issue` and `gh pr` are refused; use the REST API:
+
+```bash
+gh api repos/OWNER/REPO/issues -f title="Issue #NN: <title>" -F body=@.github/issues/NN-slug.md
+```
+
+Each issue uses the [issue template](../templates/issue-template.md): **Why / Goal /
 Tasks / Definition of Done**. Add **Open questions** when design decisions remain.
 
 > Numbering tip: the logical issue number in the filename/title (`Issue #NN`) is
@@ -58,7 +68,7 @@ large one. Don't bundle unrelated changes.
 ## 7. Record significant decisions as ADRs
 
 When a choice is significant and hard to reverse (schema, architecture,
-cost/interface strategy), write an [ADR](templates/adr-template.md) under
+cost/interface strategy), write an [ADR](../templates/adr-template.md) under
 `docs/adr/` and add it to the index. ADRs are immutable once **Accepted** —
 supersede with a new ADR rather than editing.
 
