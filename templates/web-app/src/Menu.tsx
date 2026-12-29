@@ -1,5 +1,5 @@
 import { type ReactNode, useRef } from "react";
-import { build, platform, roles } from "./stack";
+import { StackMap } from "./StackMap";
 
 /** どのアプリにも付けるメニュー。アプリ固有の項目は children に足す。 */
 export function Menu({ children }: { children?: ReactNode }) {
@@ -9,7 +9,11 @@ export function Menu({ children }: { children?: ReactNode }) {
       <button
         type="button"
         aria-label="メニュー"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          dialog.current?.showModal();
+          // そのままだと「閉じる」に焦点が移り、枠線が出る
+          dialog.current?.focus();
+        }}
         className="grid size-11 shrink-0 place-items-center rounded-control"
       >
         <svg
@@ -25,8 +29,9 @@ export function Menu({ children }: { children?: ReactNode }) {
       </button>
       <dialog
         ref={dialog}
+        tabIndex={-1}
         aria-labelledby="menu-title"
-        className="m-auto max-h-[85dvh] w-[min(36rem,calc(100%-2rem))] overflow-y-auto rounded-sheet bg-ground px-5 pb-5 text-ink backdrop:bg-black/40"
+        className="m-auto outline-none max-h-[85dvh] w-[min(36rem,calc(100%-2rem))] overflow-y-auto rounded-sheet bg-ground px-5 pb-5 text-ink backdrop:bg-black/40"
       >
         <div className="sticky top-0 flex items-center justify-between bg-ground py-3">
           <h2 id="menu-title" className="text-lg font-bold">
@@ -43,49 +48,9 @@ export function Menu({ children }: { children?: ReactNode }) {
         {children}
         <details className="border-t border-line">
           <summary className="flex min-h-11 cursor-pointer items-center py-2 font-bold">技術スタック</summary>
-          <Stack />
+          <StackMap />
         </details>
       </dialog>
     </>
-  );
-}
-
-function Stack() {
-  return (
-    <div className="pb-2 text-sm">
-      {[true, false].map((bundled) => (
-        <section key={String(bundled)} className="mt-3">
-          <h3 className="text-muted">{bundled ? "アプリに入っているもの" : "開発とビルド"}</h3>
-          <dl className="divide-y divide-line">
-            {build.packages
-              .filter((p) => p.bundled === bundled)
-              .map((p) => (
-                <Row key={p.name} name={p.name} detail={`${p.version}・${p.license}`} role={roles[p.name]} />
-              ))}
-          </dl>
-        </section>
-      ))}
-      <section className="mt-3">
-        <h3 className="text-muted">サービスとブラウザの機能</h3>
-        <dl className="divide-y divide-line">
-          {platform.map((p) => (
-            <Row key={p.name} name={p.name} role={p.role} />
-          ))}
-        </dl>
-      </section>
-      <p className="mt-3 text-muted">コミット {build.commit}</p>
-    </div>
-  );
-}
-
-function Row({ name, detail, role }: { name: string; detail?: string; role?: string }) {
-  return (
-    <div className="py-2">
-      <dt className="flex flex-wrap justify-between gap-x-3">
-        <span className="font-bold [overflow-wrap:anywhere]">{name}</span>
-        {detail && <span className="text-muted">{detail}</span>}
-      </dt>
-      <dd>{role}</dd>
-    </div>
   );
 }

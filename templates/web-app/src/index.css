@@ -3,6 +3,7 @@
 /* 色・角丸の値はここで決め、画面には直接書かない。アプリに合わせて変える */
 @theme {
   --color-ground: #ffffff;
+  --color-soft: #f1f2f3;
   --color-ink: #1a1c1e;
   --color-muted: #5c6166;
   --color-line: #dfe2e5;
@@ -20,6 +21,19 @@ body {
   /* ホーム画面から開くと画面の端まで使うので、時計やホームバーを避ける */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
     env(safe-area-inset-left);
+  -webkit-tap-highlight-color: transparent;
+  /* 長押しで、選択やコピーのメニューを出さない。コピーしてほしい所にだけ .copyable を付ける */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+.copyable {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 :focus-visible {
