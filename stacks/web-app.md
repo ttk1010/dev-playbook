@@ -8,15 +8,41 @@ npm run dev      # http://localhost:5173
 npm run check    # 静的検査・型・テスト・ビルドをまとめて実行
 ```
 
-ビルドすると `dist/index.html` の1ファイルになる（`vite-plugin-singlefile`）。
+画面とコードは `dist/index.html` の1ファイルにまとまる（`vite-plugin-singlefile`）。
+
+ひな形に、次の2つが最初から入っている。どのアプリでも外さない。
+
+- **技術スタックの表示**：右上のメニュー →「技術スタック」。名前・版・ライセンスは `package.json` から自動で入る。依存を足したら `src/stack.ts` の `roles` に目的を書く（無いとテストが落ちる）。外部の API やサーバーを使い始めたら `platform` にも足す
+- **ホーム画面のアプリ**（PWA）：iPhone のホーム画面から全画面で起動し、つながらないときも開ける
 
 ## 触ってもらう方法
 
-1. **Claude の Artifact（最初はこれ）**：`dist/index.html` を Artifact として公開する。作った直後は本人だけが見られ、iPhone でもリンクを開くだけで触れる
-2. 自分用に使い続ける：Cloudflare に置く（[fullstack.md](fullstack.md)）
-3. どちらも使えないとき：`dist/index.html` をファイルで渡し、画面の撮影を添える
+1. **GitHub Pages（基本はこれ）**：`https://<利用者名>.github.io/<リポジトリ名>/`。下の手順で公開し、iPhone のホーム画面に追加して使う
+2. 公開の前に見せる：`dist/index.html` を Claude の Artifact にする。作った直後は本人だけが見られる
+3. サーバーやログインが要る：Cloudflare に置く（[fullstack.md](fullstack.md)）
 
-Artifact の中では、次のことができない。必要なら 2 に進む。
+### GitHub Pages に公開する
+
+**URL を知っていれば誰でも開ける。** 非公開リポジトリから出しても、画面とコードは見える。鍵や個人のデータをコードに入れず、公開の前に利用者の確認を取る。
+
+1. リポジトリは非公開のままでよい（この利用者は、非公開リポジトリからの公開で運用ずみ。GitHub の無料プランではできないので、設定画面で断られたらプランを確かめる）
+2. 利用者が Settings → Pages → Source を「GitHub Actions」にする
+3. Actions の「CI」を `main` で実行し直す。以後は `main` に入るたびに自動で公開される
+4. iPhone の Safari で URL を開き、共有 →「ホーム画面に追加」
+
+### アプリの名前とアイコン
+
+- 名前：`package.json` の `name`（リポジトリ名と同じにする）、`index.html` の `title` と `apple-mobile-web-app-title`、`public/manifest.webmanifest` の `name` と `short_name`
+- アイコン：`public/icon.svg` を描き替えて `npm run icons`
+- 背景色を変えたら、`index.html` の `theme-color` と manifest の2つの色も合わせる
+
+### github.io で気をつけること
+
+- 自分のアプリはすべて同じドメインになり、保存場所を共有する。保存は必ず `src/storage.ts` を通す（アプリ名を付けて分ける）。IndexedDB を使うときも、名前にアプリ名を付ける
+- 静的なファイルしか置けない。鍵が要る API は、利用者が画面で自分の鍵を入れるか、fullstack に進む
+- ホーム画面のアプリと Safari は、保存場所が別になる。使い始める前にホーム画面へ追加してもらう
+
+### Artifact でできないこと
 
 - 外部の API との通信、外部の画像の読み込み
 - カメラ、マイク、位置情報、通知、ファイルのダウンロード

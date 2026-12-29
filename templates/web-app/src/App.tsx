@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { addItem, type Item, isItems } from "./items";
+import { Menu } from "./Menu";
 import { load, save } from "./storage";
 
 const KEY = "items";
@@ -23,7 +24,10 @@ export function App() {
 
   return (
     <main className="mx-auto max-w-xl px-4 py-8">
-      <h1 className="text-2xl font-bold">一覧</h1>
+      <header className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">一覧</h1>
+        <Menu />
+      </header>
       <form onSubmit={submit} className="mt-6 flex gap-2">
         <label htmlFor="name" className="sr-only">
           名前

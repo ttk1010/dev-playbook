@@ -9,6 +9,7 @@
   --color-accent: #1a1c1e;
   --color-on-accent: #ffffff;
   --radius-control: 10px;
+  --radius-sheet: 20px;
 }
 
 body {
@@ -16,6 +17,9 @@ body {
   color: var(--color-ink);
   font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.7;
+  /* ホーム画面から開くと画面の端まで使うので、時計やホームバーを避ける */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
 }
 
 :focus-visible {
