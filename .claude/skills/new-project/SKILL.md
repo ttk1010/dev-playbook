@@ -27,6 +27,7 @@ cp -r <playbook>/templates/web-app/. <new>/   # stacks/web-app.md を選んだ�
 ```
 
 - `CLAUDE.md`・`README.md`・`docs/idea.md` の `<…>` をすべて埋める。`docs/idea.md` には承認された企画を入れる
+- Web アプリなら、名前とアイコンを入れ替える（`stacks/web-app.md` の「アプリの名前とアイコン」）
 - `grep -rn '<[^>]*>' CLAUDE.md README.md docs/` で、埋め忘れがないか確かめる
 - 規模が「公開」なら `templates/adr-template.md` と `templates/issue-template.md` も使う
 
@@ -42,7 +43,7 @@ cp -r <playbook>/templates/web-app/. <new>/   # stacks/web-app.md を選んだ�
 ## 4. 確かめて見せる
 
 1. `quality-check` スキルを、その規模で実行する
-2. 利用者が触れる形で渡す（渡し方は選んだ `stacks/` の文書）
+2. 利用者が触れる形で渡す（渡し方は選んだ `stacks/` の文書）。Web アプリは GitHub Pages への公開まで案内する。公開の設定は利用者が行う
 3. 短く報告する：できること、確かめたこと、できていないこと、続きを始める方法（新しいリポジトリでセッションを開く）
 
 ## 5. 振り返り

@@ -4,7 +4,7 @@
 
 | 作るもの | 構成 | 費用 |
 |---|---|---|
-| 画面があり、データは1台の端末に残れば足りる | [web-app.md](web-app.md) | 無料 |
+| 画面があり、データは1台の端末に残れば足りる | [web-app.md](web-app.md)（GitHub Pages に置き、ホーム画面から使う） | 無料 |
 | 画面があり、ログイン・複数端末・ほかの人との共有・AI が要る | [web-app.md](web-app.md) で試作 → [fullstack.md](fullstack.md) | 無料枠内 |
 | 画面がなく、ファイルやデータを処理する・自動で動かす | [script.md](script.md) | 無料 |
 
