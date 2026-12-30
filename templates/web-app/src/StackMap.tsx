@@ -1,9 +1,11 @@
 import { useState } from "react";
+import type { SimpleIcon } from "simple-icons";
 import { build, platform, STAGES, type Stage, stack } from "./stack";
 
 type Tile = {
   name: string;
   mark: string;
+  logo?: SimpleIcon;
   role: string;
   detail?: string;
   with: { name: string; role: string; detail: string }[];
@@ -23,7 +25,7 @@ function tilesAt(stage: Stage): Tile[] {
         ? [{ name: p.name, role: o.role, detail: detail(p.name) }]
         : [];
     });
-    return [{ name, mark: s.mark, role: s.role, detail: detail(name), with: partners }];
+    return [{ name, mark: s.mark, logo: s.logo, role: s.role, detail: detail(name), with: partners }];
   });
   return [...packages, ...platform.filter((p) => p.at === stage).map((p) => ({ ...p, with: [] }))];
 }
@@ -73,9 +75,16 @@ export function StackMap() {
                         onClick={() => setOpen(t.name === open ? undefined : t.name)}
                         className={`flex size-full min-h-16 flex-col items-center gap-1 rounded-control px-0.5 py-2 ${t.name === open ? "bg-accent text-on-accent" : "bg-soft"}`}
                       >
-                        <span className="text-xl leading-none font-bold" aria-hidden>
-                          {t.mark}
-                        </span>
+                        {t.logo ? (
+                          <Logo icon={t.logo} on={t.name === open} />
+                        ) : (
+                          <span
+                            className="grid h-6 place-items-center text-xl leading-none font-bold"
+                            aria-hidden
+                          >
+                            {t.mark}
+                          </span>
+                        )}
                         <span className="text-center text-[11px] leading-tight [overflow-wrap:anywhere]">
                           {t.name.replace(/^@[^/]+\//, "")}
                         </span>
@@ -111,4 +120,29 @@ function Detail({ name, role, detail }: { name: string; role: string; detail?: s
       <dd>{role}</dd>
     </div>
   );
+}
+
+/** 公式ロゴ。ロゴの色が地の色に埋もれる（コントラスト 3:1 未満）ときは、形はそのままで文字色にする */
+function Logo({ icon, on }: { icon: SimpleIcon; on: boolean }) {
+  const fill = !on && contrast(icon.hex, TILE) >= 3 ? `#${icon.hex}` : "currentColor";
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" role="img" aria-label={icon.title}>
+      <path d={icon.path} fill={fill} />
+    </svg>
+  );
+}
+
+/** タイルの地の色（index.css の --color-soft と同じ） */
+const TILE = "f1f2f3";
+
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [0, 2, 4].map((i) => {
+      const v = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
 }
